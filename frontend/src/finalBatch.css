@@ -1,0 +1,65 @@
+.final-drop {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  margin: 14px 0;
+  border: 1px dashed var(--olive);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.final-drop:hover {
+  background: #f7f6f1;
+}
+.final-drop input {
+  max-width: 100%;
+  min-width: 0;
+}
+.final-batch {
+  width: min(1120px, 96vw);
+  max-height: 92vh;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: inherit;
+  padding: 22px;
+}
+.final-batch::backdrop {
+  background: #302e2677;
+}
+.batch-scroll {
+  overflow: auto;
+  max-height: 52vh;
+  margin-block: 14px;
+}
+.final-batch table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.final-batch th {
+  position: sticky;
+  top: 0;
+  background: #f7f6f1;
+  white-space: nowrap;
+}
+.final-batch :is(th, td) {
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.final-batch td {
+  overflow-wrap: anywhere;
+  min-width: 65px;
+}
+.final-batch td:nth-child(2) {
+  min-width: 150px;
+}
+.final-batch input[inputmode] {
+  width: 7em;
+}
+.final-batch label {
+  display: block;
+  margin-block: 10px;
+}
+.batch-warning {
+  color: var(--cinnamon);
+  font-weight: 600;
+}

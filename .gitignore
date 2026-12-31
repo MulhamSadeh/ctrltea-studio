@@ -1,0 +1,46 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+node_modules/
+
+# Runtime databases, uploads, logs and exports
+*.sqlite*
+*.db
+*.dump
+*.log
+*.eml
+*.swp
+*.swo
+data/
+output/
+mail/
+profiles/
+private/
+.tools/
+
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Note: Redistributable SIL OFL 1.1 and GUST Font License fonts in assets/fonts/
+# are intentionally tracked for offline DOCX/PDF font embedding.

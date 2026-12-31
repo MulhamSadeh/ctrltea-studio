@@ -1,0 +1,350 @@
+/* Reading surfaces share the document renderer and can zoom independently of print. */
+.study {
+  --accent: #51652e;
+  --tint: #f3f5eb;
+  overflow-wrap: anywhere;
+}
+.study .page-heading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.study .segmented,
+.study .segmented button {
+  min-width: 0;
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: minmax(255px, 31%) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.study-grid aside {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 45px);
+}
+.study :is(input:not([type="checkbox"]), textarea) {
+  width: 100%;
+  display: block;
+}
+.study :is(button, select, summary),
+.block-tools summary,
+.block-tools button {
+  min-height: 34px;
+  font-size: 14px;
+}
+.study :is(input, textarea, select) {
+  border-color: #929681;
+}
+.study input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0;
+  vertical-align: middle;
+}
+.study small {
+  color: #595e51;
+  display: block;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.study strong {
+  display: block;
+  font-size: 16px;
+}
+.study :is(.text-button, summary),
+.block-tools summary {
+  color: #465f24;
+  cursor: pointer;
+}
+.study .text-button:hover,
+.block-tools summary:hover {
+  text-decoration: underline;
+}
+.study .text-button.danger {
+  color: #96331d !important;
+}
+[role="alert"]:is(.study p, .block-tools p) {
+  color: #96331d;
+}
+.study > p {
+  padding: 8px 14px;
+  background: #eef0e2;
+  margin: 0 0 12px;
+}
+.study > p[role="alert"] {
+  background: #fff3e6;
+}
+.book-search {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.book-search svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  color: #4b553c;
+}
+.book-search input {
+  padding-inline-start: 38px;
+}
+.catalog-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.book-list {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px;
+  scroll-padding: 6px;
+}
+.book-row,
+.saved-row {
+  display: flex;
+  gap: 10px;
+  border-block-end: 1px solid #d5d8ca;
+  align-items: start;
+  padding: 13px 10px;
+  width: 100%;
+  text-align: start;
+}
+.saved-row {
+  display: block;
+}
+.book-row input {
+  margin-block-start: 5px !important;
+}
+.book-row button {
+  padding: 0;
+  text-align: start;
+  min-width: 0;
+  flex: 1;
+}
+.book-row button span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-block: 3px 8px;
+  font-size: 13px;
+}
+.book-row:hover,
+.saved-row:hover {
+  background: #ffffffa8;
+}
+.book-row[data-current="true"],
+.saved-row[aria-current="true"] {
+  background: white;
+  box-shadow: inset -3px 0 var(--olive);
+  border-radius: 5px;
+}
+.study-paper {
+  padding: clamp(16px, 2.4vw, 36px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.study-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.study-heading select,
+.editor-toolbar select {
+  padding: 5px 8px;
+}
+.study-heading h2 {
+  scroll-margin-top: 85px;
+}
+.study-options {
+  padding: 18px;
+  margin-block: 16px 22px;
+  background: #f5f6ef;
+  border-radius: 8px;
+}
+.study-options .study-heading {
+  margin-block: 14px 6px;
+}
+.study-options label {
+  font-size: 13px;
+}
+.study-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 12px;
+}
+.study-fields select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding-inline: 6px;
+}
+.study-actions {
+  margin-block: 14px;
+}
+.sample-section > h3,
+.study-note h3 {
+  margin-block: 18px 4px;
+  color: #803d24;
+  font-size: 1.25em;
+}
+.sample {
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}
+.sample > div {
+  min-width: 0;
+  flex: 1;
+}
+.study-note,
+.sample {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.study .block-reader,
+.study-note p {
+  white-space: pre-wrap;
+  line-height: 2;
+  font:
+    1.18em/2 Cairo,
+    system-ui,
+    sans-serif;
+  text-align: start;
+}
+.study .block-reader {
+  white-space: normal;
+}
+.study .block-reader p,
+.reading-mode .block-reader p {
+  line-height: inherit;
+}
+.study-note p,
+.proposal p {
+  unicode-bidi: plaintext;
+}
+.study-note details {
+  background: #f6f7f2;
+  padding: 6px 12px;
+  margin-block-start: 8px;
+}
+.study-note summary {
+  font-weight: 600;
+  line-height: 2.4;
+}
+.reading-mode .block-reader {
+  font-size: var(--reading-size);
+  line-height: var(--reading-line);
+}
+:is(.study, .reading-mode) .block-reader :is(h3, th, td) {
+  font-size: 1em;
+}
+:is(.study, .reading-mode) .math {
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 1.12em;
+}
+.grip {
+  display: inline-flex;
+  cursor: grab;
+  color: #535947;
+  padding: 6px;
+}
+.grip:active {
+  cursor: grabbing;
+}
+.block-tools {
+  margin-block: 4px;
+}
+.block-tools summary {
+  font-size: 13px;
+  width: fit-content;
+}
+.block-tools .actions {
+  padding-block-end: 10px;
+}
+.proposal {
+  background: #f6f6ef;
+  padding: 14px;
+}
+.proposal p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-block: 5px 12px;
+}
+:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible,
+.block:focus {
+  outline: 3px solid #48651f !important;
+  outline-offset: 2px;
+  scroll-margin-block: 80px;
+}
+@media (max-width: 1000px) {
+  .study-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .study-grid aside {
+    position: static;
+    max-height: none;
+  }
+  .book-list {
+    max-height: 230px;
+  }
+}
+@media (max-width: 600px) {
+  .study-paper,
+  .study-options {
+    padding: 12px;
+  }
+  .sample {
+    gap: 8px;
+  }
+  .study .segmented button {
+    padding-inline: 9px;
+  }
+  .sidebar .nav-item {
+    min-width: 38px;
+    width: 38px;
+    padding: 4px;
+  }
+  .sidebar nav {
+    gap: 2px;
+  }
+  .top-actions .save-status {
+    white-space: normal;
+  }
+  .editor-toolbar .segmented button {
+    padding-inline: 7px;
+  }
+}
+.grip svg {
+  pointer-events: none;
+}
+.section-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.section-pager button {
+  min-height: 40px;
+}
+@media (max-width: 600px) {
+  .toast.success {
+    position: static;
+    margin: 8px 12px;
+  }
+  .top-actions .save-status {
+    flex-basis: 100%;
+  }
+}
